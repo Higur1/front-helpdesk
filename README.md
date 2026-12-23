@@ -7,6 +7,7 @@
 ![RxJS](https://img.shields.io/badge/RxJS-6-B7178C?logo=reactivex&logoColor=white)
 ![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-16-339933?logo=node.js&logoColor=white)
+![Jest](https://img.shields.io/badge/Tests-Jest-C21325?logo=jest&logoColor=white)
 
 Angular frontend for a helpdesk system used to open, assign and follow up on support tickets. It consumes the REST API from [backend-helpdesk](https://github.com/Higur1/backend-helpdesk), a Spring Boot service with JWT authentication and role based access for admins, technicians and customers.
 
@@ -34,7 +35,7 @@ Angular frontend for a helpdesk system used to open, assign and follow up on sup
 | ngx-toastr | 14 | Toast notifications shown after create, update, delete and login actions |
 | Zone.js | 0.11 | Change detection support used by Angular |
 
-The build runs on Node 16, the version that matches Angular 12, and GitHub Actions builds the project on every push and pull request.
+The build runs on Node 16, the version that matches Angular 12, and GitHub Actions runs the tests and builds the project on every push and pull request.
 
 ## How authentication works
 
@@ -106,6 +107,14 @@ src/app
 ```
 
 Components talk to services, services talk to the API. No component builds URLs or handles the token on its own.
+
+## Tests
+
+Unit tests run with Jest and ts-jest, covering the parts that carry behavior: the four services, the auth guard and the HTTP interceptor. That includes the login request, token storage, session expiry, logout clearing the token, the guard redirecting to login and the interceptor attaching the bearer token.
+
+```bash
+npm test
+```
 
 ## Screenshots
 
