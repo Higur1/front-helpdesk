@@ -1,5 +1,7 @@
 # Helpdesk
 
+[![CI](https://github.com/Higur1/front-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Higur1/front-helpdesk/actions/workflows/ci.yml)
+
 Frontend em Angular do sistema de helpdesk, para abertura, atendimento e acompanhamento de chamados técnicos. A aplicação consome a API do repositório [backend-helpdesk](https://github.com/Higur1/backend-helpdesk), com login por JWT e telas de clientes, técnicos e chamados.
 
 ## O que tem no projeto
