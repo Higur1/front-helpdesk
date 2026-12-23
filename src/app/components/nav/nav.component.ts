@@ -18,7 +18,7 @@ export class NavComponent implements OnInit {
 
   logout() {
     this.router.navigate(['login']);
-    this.authService.Logout;
+    this.authService.logout();
     this.toast.info('logout successful', 'Logout');
   }
 }
