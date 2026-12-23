@@ -1,32 +1,73 @@
 # Helpdesk
 
 [![CI](https://github.com/Higur1/front-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Higur1/front-helpdesk/actions/workflows/ci.yml)
+![Angular](https://img.shields.io/badge/Angular-12-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-4.2-3178C6?logo=typescript&logoColor=white)
+![Angular Material](https://img.shields.io/badge/Angular%20Material-12-757575?logo=angular&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-6-B7178C?logo=reactivex&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
+![Node](https://img.shields.io/badge/Node-16-339933?logo=node.js&logoColor=white)
 
-Frontend em Angular do sistema de helpdesk, para abertura, atendimento e acompanhamento de chamados técnicos. A aplicação consome a API do repositório [backend-helpdesk](https://github.com/Higur1/backend-helpdesk), com login por JWT e telas de clientes, técnicos e chamados.
+Angular frontend for a helpdesk system used to open, assign and follow up on support tickets. It consumes the REST API from [backend-helpdesk](https://github.com/Higur1/backend-helpdesk), a Spring Boot service with JWT authentication and role based access for admins, technicians and customers.
 
-## O que tem no projeto
+## Features
 
-- Login com JWT, guard de rota para as telas internas e interceptor que coloca o token nas requisições
-- Cadastro, edição, listagem e exclusão de clientes e técnicos
-- Abertura, edição, listagem e leitura de chamados, com prioridade e status
-- Formulários com máscara de CPF e telefone e mensagens de retorno com toast
-- Interface com Angular Material
+- Login with JWT, protected routes and automatic token handling on every request
+- Customers: create, list, update and delete
+- Technicians: create, list, update and delete
+- Tickets: open, edit, list and read, with priority, status and assignment to a technician
+- Forms with CPF and phone masks and validation feedback
+- Toast notifications for success and error messages
+- Material Design interface with a side navigation layout
 
-## Tecnologias
+## Tech stack
 
-| Área | Tecnologia |
+| Technology | Version | What it does here |
+|---|---|---|
+| Angular | 12 | Framework behind the whole application: components, routing, forms and dependency injection |
+| TypeScript | 4.2 | Typed language the code is written in, with interfaces for customers, technicians, tickets and credentials |
+| Angular Material | 12 | Ready made Material Design components such as tables, forms, buttons, menus and dialogs |
+| Angular CDK | 12 | Lower level building blocks that Material components are built on |
+| RxJS | 6 | Handles the asynchronous flow of HTTP calls through observables |
+| @auth0/angular-jwt | 5 | Reads the JWT on the client to check whether the session is still valid |
+| ngx-mask | 12 | Input masks for CPF and phone fields in the forms |
+| ngx-toastr | 14 | Toast notifications shown after create, update, delete and login actions |
+| Zone.js | 0.11 | Change detection support used by Angular |
+
+The build runs on Node 16, the version that matches Angular 12, and GitHub Actions builds the project on every push and pull request.
+
+## How authentication works
+
+1. The login screen sends the credentials to `POST /login` on the API.
+2. The API answers with a JWT in the `Authorization` header, and the app stores it in `localStorage`.
+3. An HTTP interceptor adds the token to every following request.
+4. A route guard checks the token before opening any internal screen and sends the user back to login when it is missing or expired.
+5. Logout clears the stored token and returns to the login screen.
+
+## Routes
+
+| Route | Screen |
 |---|---|
-| Framework | Angular 12 |
-| Linguagem | TypeScript 4.2 |
-| Interface | Angular Material e CDK |
-| Autenticação | JWT com @auth0/angular-jwt |
-| Formulários | ngx-mask |
-| Mensagens | ngx-toastr |
-| Reatividade | RxJS |
+| `/login` | Login |
+| `/home` | Home |
+| `/customers` | Customer list |
+| `/customers/create` | New customer |
+| `/customers/update/:id` | Edit customer |
+| `/customers/delete/:id` | Delete customer |
+| `/technicians` | Technician list |
+| `/technicians/create` | New technician |
+| `/technicians/update/:id` | Edit technician |
+| `/technicians/delete/:id` | Delete technician |
+| `/tickets` | Ticket list |
+| `/tickets/create` | New ticket |
+| `/tickets/update/:id` | Edit ticket |
+| `/tickets/read/:id` | Ticket details |
 
-## Como rodar
+Every route except `/login` sits behind the auth guard.
 
-Pré-requisitos: Node.js 16 e o backend rodando, por padrão em `http://localhost:8080`.
+## Getting started
+
+You need Node 16 and the backend running, by default at `http://localhost:8080`. Setup instructions for the API are in the [backend-helpdesk](https://github.com/Higur1/backend-helpdesk) repository.
 
 ```bash
 git clone https://github.com/Higur1/front-helpdesk.git
@@ -35,57 +76,70 @@ npm install
 npm start
 ```
 
-A aplicação abre em `http://localhost:4200`.
+The app runs at `http://localhost:4200`.
 
-A URL da API fica em `src/environments/environment.ts`, no campo `apiUrl`. Para apontar para outro endereço, é só trocar ali, e no build de produção vale o `environment.prod.ts`.
-
-Para gerar o build:
+To build for production:
 
 ```bash
 npm run build
 ```
 
-## Estrutura de pastas
+### API address
+
+The API base URL lives in the environment files, in the `apiUrl` field:
+
+- `src/environments/environment.ts` for development
+- `src/environments/environment.prod.ts` for the production build
+
+Change it there if the backend runs on another host or port. The services read it through `src/app/config/api.config.ts`, so nothing else needs to change.
+
+## Project structure
 
 ```
 src/app
-├── auth/           Guard de rota
-├── components/     Telas de cliente, técnico, chamado, home, login e navegação
-├── config/         Configuração da URL da API
-├── interceptors/   Interceptor que envia o token JWT
-├── models/         Interfaces de cliente, técnico, chamado e credenciais
-└── services/       Chamadas para a API
+├── auth/           Route guard that protects the internal screens
+├── components/     Screens for customers, technicians, tickets, home, login and navigation
+├── config/         API base URL configuration
+├── interceptors/   HTTP interceptor that attaches the JWT to requests
+├── models/         TypeScript interfaces for the API payloads
+└── services/       One service per resource, holding the HTTP calls
 ```
 
-## Telas
+Components talk to services, services talk to the API. No component builds URLs or handles the token on its own.
+
+## Screenshots
 
 ### Home
 
 ![Home](src/assets/img/home-page.png)
 
-### Lista de clientes
+### Customer list
 
-![Lista de clientes](src/assets/img/customer-list.png)
+![Customer list](src/assets/img/customer-list.png)
 
-### Novo chamado
+### New ticket
 
-![Novo chamado](src/assets/img/new-ticket.png)
+![New ticket](src/assets/img/new-ticket.png)
 
-### Lista de chamados
+### Ticket list
 
-![Lista de chamados](src/assets/img/ticket-list.png)
+![Ticket list](src/assets/img/ticket-list.png)
 
-### Lista de técnicos
+### Technician list
 
-![Lista de técnicos](src/assets/img/technician-list.png)
+![Technician list](src/assets/img/technician-list.png)
 
-### Novo técnico
+### New technician
 
-![Novo técnico](src/assets/img/new-technician.png)
+![New technician](src/assets/img/new-technician.png)
 
-## Autor
+## Related repository
 
-**Higor Amaral Hungria**, desenvolvedor backend Java e Spring Boot.
+- [backend-helpdesk](https://github.com/Higur1/backend-helpdesk): Spring Boot REST API with JWT auth, role based access and 233 tests with 95% coverage
+
+## Author
+
+**Higor Amaral Hungria**, backend developer focused on Java and Spring Boot.
 
 - GitHub: [github.com/Higur1](https://github.com/Higur1)
 - LinkedIn: [linkedin.com/in/higorhungria](https://www.linkedin.com/in/higorhungria)
