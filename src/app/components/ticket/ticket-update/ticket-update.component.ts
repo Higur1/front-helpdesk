@@ -54,7 +54,6 @@ export class TicketUpdateComponent implements OnInit {
 
   findById(): void {
     this.ticketService.findById(this.ticket.id).subscribe(response => {
-      console.log(response)
       this.ticket = response;
     }, ex => {
       this.toastrService.error(ex.error.error, 'Error');

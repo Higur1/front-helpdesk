@@ -1,9 +1,13 @@
 export interface Customer {
     id?: any;
     name: string;
-    password: string;
+    password?: string;
     cpf: string;
     email: string;
+    department?: string;
+    phone?: string;
+    workplace?: string;
     profiles: string[];
-    createdAt?: any
+    active?: boolean;
+    createdAt?: any;
 }

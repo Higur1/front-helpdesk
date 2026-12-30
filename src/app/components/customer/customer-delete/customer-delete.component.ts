@@ -51,7 +51,6 @@ export class CustomerDeleteComponent implements OnInit {
       this.toast.success('Customer successfully deleted', 'Deleted');
       this.router.navigate(['customers']);
     }, ex => {
-      console.log(ex)
       const message = ex.error?.message || 'Unexpected error deleting customer'
       this.toast.error(message, 'Error')
     });
