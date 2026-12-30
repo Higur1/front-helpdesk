@@ -37,6 +37,12 @@ describe('CustomerService', () => {
     expect(http.post).toHaveBeenCalledWith('http://localhost:8080/customers', customer);
   });
 
+  it('invites a customer posting the email', () => {
+    service.invite('maria@email.com');
+
+    expect(http.post).toHaveBeenCalledWith('http://localhost:8080/customers/invites', { email: 'maria@email.com' });
+  });
+
   it('finds a customer by id', () => {
     service.findById(7);
 
