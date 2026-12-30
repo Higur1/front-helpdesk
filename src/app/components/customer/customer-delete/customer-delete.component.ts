@@ -12,14 +12,8 @@ import { CustomerService } from 'src/app/services/customer.service';
 export class CustomerDeleteComponent implements OnInit {
 
   customer: Customer = {
-    id: '',
-    name: '',
-    cpf: '',
-    email: '',
-    password: '',
-    profiles: [],
-    createdAt: ''
-  }
+    id: '', name: '', cpf: '', email: '', profiles: []
+  };
 
   constructor(
     private service: CustomerService,
@@ -36,23 +30,21 @@ export class CustomerDeleteComponent implements OnInit {
   findById(): void {
     this.service.findById(this.customer.id).subscribe(response => {
       this.customer = response;
-    });
+    }, ex => this.showError(ex));
   }
 
-  verifyCustomerProfile(): boolean{
-    return this.customer.profiles.includes('CUSTOMER');
-  }
-  verifyAdminProfile(): boolean{
-    return this.customer.profiles.includes('ADMIN');
-  }
-  
   delete(): void {
     this.service.delete(this.customer).subscribe(() => {
-      this.toast.success('Customer successfully deleted', 'Deleted');
+      this.toast.success('Customer deactivated. The account can be reactivated later.', 'Deactivated');
       this.router.navigate(['customers']);
-    }, ex => {
-      const message = ex.error?.message || 'Unexpected error deleting customer'
-      this.toast.error(message, 'Error')
-    });
+    }, ex => this.showError(ex));
+  }
+
+  private showError(ex: any): void {
+    if (ex.error && ex.error.errors) {
+      ex.error.errors.forEach((element: any) => this.toast.error(element.message, 'Error'));
+    } else {
+      this.toast.error((ex.error && ex.error.message) || 'Unexpected error. Try again.', 'Error');
+    }
   }
 }

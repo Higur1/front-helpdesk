@@ -26,11 +26,8 @@ export class TicketListComponent implements OnInit {
   }
 
   load(): void {
-    this.service.findAll(this.page, this.size, this.search).subscribe(response => {
-      const content = this.statusFilter
-        ? response.content.filter(ticket => ticket.status === this.statusFilter)
-        : response.content;
-      this.items = content;
+    this.service.findAll(this.page, this.size, this.search, this.statusFilter).subscribe(response => {
+      this.items = response.content;
       this.total = response.totalElements;
     }, () => {
       this.toast.error('Could not load tickets. Try again.');
@@ -55,6 +52,7 @@ export class TicketListComponent implements OnInit {
 
   filterByStatus(status: string): void {
     this.statusFilter = this.statusFilter === status ? '' : status;
+    this.page = 0;
     this.load();
   }
 

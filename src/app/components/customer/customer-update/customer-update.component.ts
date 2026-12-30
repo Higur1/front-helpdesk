@@ -13,18 +13,12 @@ import { CustomerService } from 'src/app/services/customer.service';
 export class CustomerUpdateComponent implements OnInit {
 
   customer: Customer = {
-    id: '',
-    name: '',
-    cpf: '',
-    email: '',
-    password: '',
-    profiles: [],
-    createdAt: ''
-  }
-  name: FormControl = new FormControl(null, Validators.minLength(3));
-  cpf: FormControl = new FormControl(null, [Validators.minLength(11), Validators.required]);
-  email: FormControl = new FormControl(null, Validators.email);
-  password: FormControl = new FormControl(null, Validators.minLength(3));
+    id: '', name: '', cpf: '', email: '', department: '', phone: '', workplace: '', profiles: []
+  };
+  name: FormControl = new FormControl('', [Validators.required, Validators.minLength(3)]);
+  department: FormControl = new FormControl('', [Validators.required]);
+  phone: FormControl = new FormControl('', [Validators.required]);
+  workplace: FormControl = new FormControl('', [Validators.required]);
 
   constructor(
     private service: CustomerService,
@@ -41,43 +35,37 @@ export class CustomerUpdateComponent implements OnInit {
   findById(): void {
     this.service.findById(this.customer.id).subscribe(response => {
       this.customer = response;
-    })
+      this.name.setValue(response.name);
+      this.department.setValue(response.department || '');
+      this.phone.setValue(response.phone || '');
+      this.workplace.setValue(response.workplace || '');
+    }, ex => this.showError(ex));
   }
 
-  verifyCustomerProfile(): boolean{
-    return this.customer.profiles.includes('CUSTOMER')
+  get valid(): boolean {
+    return this.name.valid && this.department.valid && this.phone.valid && this.workplace.valid;
   }
-  verifyAdminProfile(): boolean{
-    return this.customer.profiles.includes('ADMIN')
-  }
-  
+
   update(): void {
-    this.service.update(this.customer).subscribe(() => {
+    if (!this.valid) { return; }
+    const payload: any = {
+      id: this.customer.id,
+      name: this.name.value,
+      department: this.department.value,
+      phone: this.phone.value,
+      workplace: this.workplace.value
+    };
+    this.service.update(payload).subscribe(() => {
       this.toast.success('Customer successfully updated', 'Updated');
-      this.router.navigate(['customers'])
-    }, ex => {
-      if (ex.error.errors) {
-        ex.error.errors.forEach(element => {
-          this.toast.error(element.message, 'Error');
-        });
-      } else {
-        this.toast.error(ex.error.message, 'Error');
-      }
-    })
+      this.router.navigate(['customers']);
+    }, ex => this.showError(ex));
   }
 
-  fieldValidation(): boolean {
-    return this.name.valid &&
-      this.cpf.valid &&
-      this.email.valid &&
-      this.password.valid;
-  }
-
-  addProfile(profile: any): void {
-    if (this.customer.profiles.includes(profile)) {
-      this.customer.profiles.splice(this.customer.profiles.indexOf(profile), 1);
+  private showError(ex: any): void {
+    if (ex.error && ex.error.errors) {
+      ex.error.errors.forEach((element: any) => this.toast.error(element.message, 'Error'));
     } else {
-      this.customer.profiles.push(profile);
+      this.toast.error((ex.error && ex.error.message) || 'Unexpected error. Try again.', 'Error');
     }
   }
 }

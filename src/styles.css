@@ -39,3 +39,16 @@ button.primary-action { background: #6d28d9; color: #fff; }
 .overdue { color: #b91c1c; font-weight: 600; }
 .empty { padding: 2.5rem 1rem; text-align: center; color: #6b7280; }
 .actions a { color: #6d28d9; margin-right: .5rem; cursor: pointer; }
+
+.form-card { max-width: 42rem; margin: 1.5rem auto 0; background: #fff; border-radius: .9rem; box-shadow: 0 4px 18px rgba(30,10,60,.07); padding: 1.8rem; box-sizing: border-box; }
+.form-card h1 { margin: 0 0 .4rem; font-size: 1.5rem; color: #1f2430; }
+.form-card .form-subtitle { color: #6b7280; margin: 0 0 1.5rem; }
+.form-card mat-form-field { width: 100%; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+.form-actions { display: flex; justify-content: flex-end; gap: .8rem; margin-top: 1rem; flex-wrap: wrap; }
+.form-actions button.primary { background: #6d28d9; color: #fff; }
+.form-actions button.primary:disabled { background: #c4b5fd; color: #fff; }
+.form-actions button.danger { background: #b91c1c; color: #fff; }
+.readonly-note { color: #6b7280; font-size: .85rem; margin: -.6rem 0 1rem; }
+.badge-category { background: #e0e7ff; color: #3730a3; }

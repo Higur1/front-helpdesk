@@ -13,18 +13,12 @@ import { TechnicianService } from 'src/app/services/technician.service';
 export class TechnicianUpdateComponent implements OnInit {
 
   technician: Technician = {
-    id: '',
-    name: '',
-    cpf: '',
-    email: '',
-    password: '',
-    profiles: [],
-    createdAt: ''
-  }
-  name: FormControl = new FormControl(null, Validators.minLength(3));
-  cpf: FormControl = new FormControl(null, [Validators.minLength(11), Validators.required]);
-  email: FormControl = new FormControl(null, Validators.email);
-  password: FormControl = new FormControl(null, Validators.minLength(3));
+    id: '', name: '', cpf: '', email: '', specialty: '', phone: '', profiles: []
+  };
+  name: FormControl = new FormControl('', [Validators.required, Validators.minLength(3)]);
+  specialty: FormControl = new FormControl('', [Validators.required]);
+  phone: FormControl = new FormControl('', [Validators.required]);
+  admin = false;
 
   constructor(
     private service: TechnicianService,
@@ -41,43 +35,37 @@ export class TechnicianUpdateComponent implements OnInit {
   findById(): void {
     this.service.findById(this.technician.id).subscribe(response => {
       this.technician = response;
-    })
+      this.name.setValue(response.name);
+      this.specialty.setValue(response.specialty || '');
+      this.phone.setValue(response.phone || '');
+      this.admin = (response.profiles || []).includes('ADMIN');
+    }, ex => this.showError(ex));
   }
 
-  verifyCustomerProfile(): boolean{
-    return this.technician.profiles.includes('CUSTOMER')
+  get valid(): boolean {
+    return this.name.valid && this.specialty.valid && this.phone.valid;
   }
-  verifyAdminProfile(): boolean{
-    return this.technician.profiles.includes('ADMIN')
-  }
-  
+
   update(): void {
-    this.service.update(this.technician).subscribe(() => {
+    if (!this.valid) { return; }
+    const payload: any = {
+      id: this.technician.id,
+      name: this.name.value,
+      specialty: this.specialty.value,
+      phone: this.phone.value,
+      profiles: this.admin ? [0, 2] : [2]
+    };
+    this.service.update(payload).subscribe(() => {
       this.toast.success('Technician successfully updated', 'Updated');
-      this.router.navigate(['technicians'])
-    }, ex => {
-      if (ex.error.errors) {
-        ex.error.errors.forEach(element => {
-          this.toast.error(element.message, 'Error');
-        });
-      } else {
-        this.toast.error(ex.error.message, 'Error');
-      }
-    })
+      this.router.navigate(['technicians']);
+    }, ex => this.showError(ex));
   }
 
-  fieldValidation(): boolean {
-    return this.name.valid &&
-      this.cpf.valid &&
-      this.email.valid &&
-      this.password.valid;
-  }
-
-  addProfile(profile: any): void {
-    if (this.technician.profiles.includes(profile)) {
-      this.technician.profiles.splice(this.technician.profiles.indexOf(profile), 1);
+  private showError(ex: any): void {
+    if (ex.error && ex.error.errors) {
+      ex.error.errors.forEach((element: any) => this.toast.error(element.message, 'Error'));
     } else {
-      this.technician.profiles.push(profile);
+      this.toast.error((ex.error && ex.error.message) || 'Unexpected error. Try again.', 'Error');
     }
   }
 }

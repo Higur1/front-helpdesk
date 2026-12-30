@@ -1,85 +1,61 @@
-<div class="container mat-elevation-z8">
-    <h1 class="full-width">Ticket Description</h1>
-    <img class="full-width" src="assets/img/ticket-create.svg" alt="Help Desk - Higor Hungria">
+<div class="page" *ngIf="ticket">
+  <a class="back-link" routerLink="/tickets">&larr; Back to tickets</a>
 
-    <form class="form">
-        <mat-form-field class="full-width" appearance="outline">
-            <mat-label>Title({{ticket.title}})</mat-label>
-            <input 
-            [disabled]="true"
-            [(ngModel)]="ticket.title"
-            name="title"
-            matInput>
-        </mat-form-field>
+  <div class="detail-card">
+    <div class="detail-header">
+      <h1>{{ticket.title}}</h1>
+      <a mat-stroked-button routerLink="/tickets/update/{{ticket.id}}">Edit</a>
+    </div>
+    <div class="badges">
+      <span [class]="priorityClass(ticket.priority)">{{ticket.priority}}</span>
+      <span [class]="statusClass(ticket.status)">{{statusLabel(ticket.status)}}</span>
+      <span class="badge badge-category" *ngIf="ticket.category">{{ticket.category}}</span>
+      <span class="badge badge-high" *ngIf="ticket.overdue">Overdue</span>
+    </div>
+    <p class="description">{{ticket.observation}}</p>
+    <div class="meta-grid">
+      <div>
+        <span class="meta-label">Customer</span>
+        <span>{{ticket.customerName}}</span>
+      </div>
+      <div>
+        <span class="meta-label">Technician</span>
+        <span>{{ticket.technicianName}}</span>
+      </div>
+      <div>
+        <span class="meta-label">Created</span>
+        <span>{{ticket.createdAt}}</span>
+      </div>
+      <div>
+        <span class="meta-label">Due date</span>
+        <span [class.overdue]="ticket.overdue">{{ticket.dueAt | date:'MMM d, y'}}</span>
+      </div>
+      <div *ngIf="ticket.closedAt">
+        <span class="meta-label">Closed</span>
+        <span>{{ticket.closedAt}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h2>Comments <span class="count">{{comments.length}}</span></h2>
+    <div class="empty" *ngIf="comments.length === 0">No comments yet. Updates on this ticket will appear here.</div>
+    <div class="comment" *ngFor="let item of comments">
+      <div class="comment-head">
+        <strong>{{item.authorName}}</strong>
+        <span>{{item.createdAt}}</span>
+      </div>
+      <p>{{item.text}}</p>
+    </div>
+    <form class="comment-form" (ngSubmit)="addComment()" *ngIf="ticket.status !== 'CLOSED'">
+      <mat-form-field appearance="outline">
+        <mat-label>Write a comment</mat-label>
+        <textarea matInput rows="3" [formControl]="comment"></textarea>
+      </mat-form-field>
+      <div class="form-actions">
+        <button class="primary" mat-flat-button [disabled]="comment.invalid">Send comment</button>
+      </div>
     </form>
-
-    <div class="status-priority">
-        <mat-form-field appearance="outline">
-            <mat-label>Status({{ticket.status}})</mat-label>
-            <mat-select 
-            [disabled]="true"
-            [(ngModel)]="ticket.status"
-            name="status">
-                <mat-option value="OPEN">OPEN</mat-option>
-                <mat-option value="PROCEEDING">PROCEEDING</mat-option>
-                <mat-option value="CLOSED">CLOSED</mat-option>
-            </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-            <mat-label>Priority({{ticket.priority}})</mat-label>
-            <mat-select 
-            [disabled]="true"
-            [(ngModel)]="ticket.priority"
-            name="priority">
-                <mat-option value="LOW">LOW</mat-option>
-                <mat-option value="MEDIUM">MEDIUM</mat-option>
-                <mat-option value="HIGH">HIGH</mat-option>
-            </mat-select>
-        </mat-form-field>
-    </div>
-
-    <div class="technician">
-        <mat-form-field class="full-width" appearance="outline">
-            <mat-label>Technician({{ticket.technicianName}})</mat-label>
-            <mat-select  
-            [disabled]="true"
-            [(ngModel)]="ticket.technicianId"
-            name="technicianId">
-                <mat-option>{{ticket.technicianName}}</mat-option>
-            </mat-select>
-        </mat-form-field>
-    </div>
-
-    <div class="customer">
-        <mat-form-field class="full-width" appearance="outline">
-            <mat-label>Customer({{ticket.customerName}})</mat-label>
-            <mat-select 
-            [disabled]="true"
-            [(ngModel)]="ticket.customerId"
-            name="customerId">
-                <mat-option>{{ticket.customerName}}</mat-option>
-            </mat-select>
-        </mat-form-field>
-    </div>
-
-    <form class="form">
-        <mat-form-field class="full-width" appearance="outline">
-            <mat-label>Observation({{ticket.observation}})</mat-label>
-            <textarea  
-            [disabled]="true"
-            [(ngModel)]="ticket.observation"
-            name="observation" 
-            matInput 
-            class="observation"></textarea>
-        </mat-form-field>
-    </form>
-
-    <button 
-    routerLink="../../"
-    mat-stroked-button 
-    class="full-width mat-elevation-z4"
-    color="warn">Return</button>
-
-    <p class="fullWidth">Developed by Higor Hungria</p>
+    <p class="closed-note" *ngIf="ticket.status === 'CLOSED'">This ticket is closed and no longer accepts comments.</p>
+  </div>
 </div>

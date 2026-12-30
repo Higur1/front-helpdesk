@@ -1,96 +1,15 @@
-<div class="container mat-elevation-z8">
-    <form class="form">
-        <h1 class="fullWidth">Register Customer</h1>
-        <img class="fullWidth" src="assets/img/create.svg" alt="Help Desk - Higor Hungria">
-
-        <section class="section">
-            <mat-checkbox 
-            (click)="addProfile('ADMIN')" 
-            class="margin" 
-            color="primary">
-                Administrador
-            </mat-checkbox>
-
-            <mat-checkbox 
-            (click)="addProfile('CUSTOMER')" 
-            class="margin" 
-            color="primary">
-                Customer
-            </mat-checkbox>
-
-            <mat-checkbox 
-            (click)="addProfile('TECHNICIAN')" 
-            class="margin" 
-            [checked]="true"
-            color="primary">
-                Customer
-            </mat-checkbox>
-        </section>
-
-        <mat-form-field class="fullWidth" appearance="legacy">
-            <mat-label>Name</mat-label>
-            <input 
-            [(ngModel)]="customer.name"
-            name="name"
-            [formControl]="name"
-            required
-            matInput 
-            placeholder="Ex. example"
-            maxlength="50">
-            <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        </mat-form-field>
-
-        <mat-form-field class="fullWidth" appearance="legacy">
-            <mat-label>CPF</mat-label>
-            <input 
-            [(ngModel)]="customer.cpf"
-            name="cpf"
-            [formControl]="cpf"
-            required
-            matInput 
-            placeholder="Ex. 000.000.000-00"
-            mask="000.000.000-00"
-            [dropSpecialCharacters]="false"
-            >
-            <mat-icon matSuffix>pin</mat-icon>
-        </mat-form-field>
-
-        <mat-form-field class="fullWidth" appearance="legacy">
-            <mat-label>E-Mail</mat-label>
-            <input 
-            [(ngModel)]="customer.email"
-            name="email"
-            [formControl]="email"
-            required
-            matInput 
-            placeholder="Ex. example@example.com">
-            <mat-icon matSuffix>email</mat-icon>
-        </mat-form-field>
-
-        <mat-form-field class="fullWidth" appearance="legacy">
-            <mat-label>Password</mat-label>
-            <input 
-            [(ngModel)]="customer.password"
-            name="password"
-            [formControl]="password"
-            required
-            matInput 
-            type="password" 
-            placeholder="123">
-            <mat-icon matSuffix>password</mat-icon>
-        </mat-form-field>
-
-        <button 
-        [disabled]="!fieldValidation()" 
-        (click)="create()"
-        class="fullWidth mat-elevation-z4"
-         mat-flat-button 
-         color="primary">Register</button>
-
-        <button routerLink="../" 
-        class="fullWidth mat-elevation-z4" 
-        mat-stroked-button 
-        color="warn">Cancel</button>
-    </form>
-    <p class="fullWidth">Developed by Higor Hungria</p>
+<div class="page">
+  <form class="form-card" (ngSubmit)="create()">
+    <h1>Invite customer</h1>
+    <p class="form-subtitle">Customers join by invite. Enter the company email and the person completes registration from the link they receive, choosing their own password.</p>
+    <mat-form-field appearance="outline">
+      <mat-label>Company email</mat-label>
+      <input matInput [formControl]="email" placeholder="you@company.com">
+      <mat-icon matSuffix>email</mat-icon>
+    </mat-form-field>
+    <div class="form-actions">
+      <button type="button" mat-stroked-button routerLink="/customers">Cancel</button>
+      <button class="primary" mat-flat-button [disabled]="email.invalid">Send invite</button>
+    </div>
+  </form>
 </div>

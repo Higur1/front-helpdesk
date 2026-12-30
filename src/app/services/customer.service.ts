@@ -21,6 +21,10 @@ export class CustomerService {
   create(customer: Customer): Observable<Customer> {
     return this.httpClient.post<Customer>(`${API_CONFIG.baseUrl}/customers`, customer);
   }
+
+  invite(email: string): Observable<void> {
+    return this.httpClient.post<void>(`${API_CONFIG.baseUrl}/customers/invites`, { email });
+  }
   
   findById(id: any): Observable<Customer>{
     return this.httpClient.get<Customer>(`${API_CONFIG.baseUrl}/customers/${id}`);

@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { Technician } from 'src/app/models/technician';
 import { TechnicianService } from 'src/app/services/technician.service';
 
 @Component({
@@ -10,22 +9,15 @@ import { TechnicianService } from 'src/app/services/technician.service';
   templateUrl: './technician-create.component.html',
   styleUrls: ['./technician-create.component.css']
 })
-export class TechnicianCreateComponent implements OnInit {
+export class TechnicianCreateComponent {
 
-  technician: Technician = {
-    id: '',
-    name: '',
-    cpf: '',
-    email: '',
-    password: '',
-    profiles: [],
-    createdAt: ''
-  }
-  name: FormControl = new FormControl(null, Validators.minLength(3));
-  cpf: FormControl = new FormControl(null, [Validators.minLength(11), Validators.required]);
-  email: FormControl = new FormControl(null, Validators.email);
-  password: FormControl = new FormControl(null, Validators.minLength(3));
-
+  name: FormControl = new FormControl('', [Validators.required, Validators.minLength(3)]);
+  cpf: FormControl = new FormControl('', [Validators.required, Validators.minLength(11)]);
+  email: FormControl = new FormControl('', [Validators.required, Validators.email]);
+  password: FormControl = new FormControl('', [Validators.required, Validators.minLength(8)]);
+  specialty: FormControl = new FormControl('', [Validators.required]);
+  phone: FormControl = new FormControl('', [Validators.required]);
+  admin = false;
 
   constructor(
     private service: TechnicianService,
@@ -33,36 +25,33 @@ export class TechnicianCreateComponent implements OnInit {
     private router: Router
   ) { }
 
-  ngOnInit(): void {
+  get valid(): boolean {
+    return this.name.valid && this.cpf.valid && this.email.valid
+      && this.password.valid && this.specialty.valid && this.phone.valid;
   }
 
   create(): void {
-    this.service.create(this.technician).subscribe(() => {
+    if (!this.valid) { return; }
+    const payload: any = {
+      name: this.name.value,
+      cpf: this.cpf.value,
+      email: this.email.value,
+      password: this.password.value,
+      specialty: this.specialty.value,
+      phone: this.phone.value,
+      profiles: this.admin ? [0, 2] : [2]
+    };
+    this.service.create(payload).subscribe(() => {
       this.toast.success('Technician successfully registered', 'Registered');
-      this.router.navigate(['technicians'])
-    }, ex => {
-      if (ex.error.errors) {
-        ex.error.errors.forEach(element => {
-          this.toast.error(element.message, 'Error');
-        });
-      } else {
-        this.toast.error(ex.error.message, 'Error');
-      }
-    })
+      this.router.navigate(['technicians']);
+    }, ex => this.showError(ex));
   }
 
-  fieldValidation(): boolean {
-    return this.name.valid &&
-      this.cpf.valid &&
-      this.email.valid &&
-      this.password.valid;
-  }
-
-  addProfile(profile: any): void {
-    if (this.technician.profiles.includes(profile)) {
-      this.technician.profiles.splice(this.technician.profiles.indexOf(profile), 1);
+  private showError(ex: any): void {
+    if (ex.error && ex.error.errors) {
+      ex.error.errors.forEach((element: any) => this.toast.error(element.message, 'Error'));
     } else {
-      this.technician.profiles.push(profile);
+      this.toast.error((ex.error && ex.error.message) || 'Unexpected error. Try again.', 'Error');
     }
   }
 }
