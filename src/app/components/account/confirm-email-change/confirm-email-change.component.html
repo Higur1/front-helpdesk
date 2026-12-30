@@ -1,0 +1,10 @@
+<div class="container">
+  <div class="card">
+    <div class="logo">H.H</div>
+    <h1>Email change</h1>
+    <p class="subtitle" *ngIf="state === 'working'">Confirming your new email...</p>
+    <p class="subtitle" *ngIf="state === 'done'">Email updated. Log in again with the new address.</p>
+    <p class="subtitle" *ngIf="state === 'failed'">This link is invalid or expired. Request the change again from your account.</p>
+    <a class="back" routerLink="/login">Back to login</a>
+  </div>
+</div>

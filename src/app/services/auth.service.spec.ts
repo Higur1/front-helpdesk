@@ -11,12 +11,12 @@ function tokenExpiringIn(seconds: number): string {
 }
 
 describe('AuthService', () => {
-  let http: { post: jest.Mock };
+  let http: { post: jest.Mock; get: jest.Mock };
   let service: AuthService;
 
   beforeEach(() => {
     localStorage.clear();
-    http = { post: jest.fn().mockReturnValue(of({})) };
+    http = { post: jest.fn().mockReturnValue(of({})), get: jest.fn().mockReturnValue(of({ id: 1, name: 'Higor', email: 'higor@mail.com', profiles: ['ADMIN'] })) };
     service = new AuthService(http as any);
   });
 
@@ -52,6 +52,24 @@ describe('AuthService', () => {
 
   it('is not authenticated when there is no token', () => {
     expect(service.isAuthenticated()).toBe(false);
+  });
+
+  it('loads the authenticated person from the me endpoint', () => {
+    let person: any;
+    service.me().subscribe(result => person = result);
+
+    expect(http.get).toHaveBeenCalledWith('http://localhost:8080/auth/me');
+    expect(person.name).toBe('Higor');
+    expect(service.isAdmin()).toBe(true);
+  });
+
+  it('posts the email to the forgot password endpoint', () => {
+    service.forgotPassword('higor@mail.com');
+
+    expect(http.post).toHaveBeenCalledWith(
+      'http://localhost:8080/auth/forgot-password',
+      { email: 'higor@mail.com' }
+    );
   });
 
   it('clears the token on logout', () => {

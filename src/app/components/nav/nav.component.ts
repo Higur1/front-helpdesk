@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
+import { AuthenticatedPerson } from 'src/app/models/authenticated-person';
 
 @Component({
   selector: 'app-nav',
@@ -10,15 +11,37 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class NavComponent implements OnInit {
 
+  person: AuthenticatedPerson | null = null;
+
   constructor(private router: Router, private authService: AuthService, private toast: ToastrService) { }
 
   ngOnInit(): void {
-    this.router.navigate(['home']);
+    this.authService.me().subscribe(person => {
+      this.person = person;
+    }, () => {
+      this.authService.logout();
+      this.router.navigate(['login']);
+    });
+  }
+
+  get isAdmin(): boolean {
+    return !!this.person && this.person.profiles.includes('ADMIN');
+  }
+
+  get isStaff(): boolean {
+    return !!this.person && (this.person.profiles.includes('ADMIN') || this.person.profiles.includes('TECHNICIAN'));
+  }
+
+  get mainProfile(): string {
+    if (!this.person) { return ''; }
+    if (this.person.profiles.includes('ADMIN')) { return 'ADMIN'; }
+    if (this.person.profiles.includes('TECHNICIAN')) { return 'TECHNICIAN'; }
+    return 'CUSTOMER';
   }
 
   logout() {
-    this.router.navigate(['login']);
     this.authService.logout();
+    this.router.navigate(['login']);
     this.toast.info('logout successful', 'Logout');
   }
 }

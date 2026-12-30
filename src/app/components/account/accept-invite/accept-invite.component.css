@@ -1,0 +1,9 @@
+.container{min-height:100%;display:flex;align-items:center;justify-content:center;background:#f4f4f6;padding:1rem;box-sizing:border-box}
+.card{width:100%;max-width:26rem;background:#fff;border-radius:1rem;padding:2.5rem 2rem;box-shadow:0 8px 30px rgba(30,10,60,.10);box-sizing:border-box}
+.logo{width:3rem;height:3rem;border-radius:.7rem;background:#4c1d95;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 1rem}
+h1{text-align:center;margin:0;font-size:1.6rem;color:#1f2430}
+.subtitle{text-align:center;color:#6b7280;margin:.4rem 0 1.8rem}
+.full-width{width:100%}
+button.primary{width:100%;background:#6d28d9;color:#fff;margin-top:.5rem;padding:.35rem 0}
+button.primary:disabled{background:#c4b5fd;color:#fff}
+.back{display:block;text-align:center;margin-top:1.2rem;color:#6d28d9;text-decoration:none}

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { Route, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Credentials } from 'src/app/models/credentials';
 import { AuthService } from 'src/app/services/auth.service';
@@ -23,7 +23,8 @@ export class LoginComponent implements OnInit {
   constructor(
     private toast: ToastrService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
@@ -32,7 +33,8 @@ export class LoginComponent implements OnInit {
   login() {
     this.authService.authenticate(this.credential).subscribe(response => {
       this.authService.successfullLogin(response.headers.get('Authorization').substring(7));
-      this.router.navigate(['']);
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home';
+      this.router.navigateByUrl(returnUrl);
     }, () => {
       this.toast.error('invalid username and/or password');
     })

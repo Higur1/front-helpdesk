@@ -1,37 +1,22 @@
 <div class="container">
-    <form class="form mat-elevation-z8">
-
-        <h1>Help Desk - Higor Hungria</h1>
-
-        <img src="assets/img/login-image.svg" alt="Help Desk - Higor Hungria">
+    <form class="card" (ngSubmit)="login()">
+        <div class="logo">H.H</div>
+        <h1>Help Desk</h1>
+        <p class="subtitle">by Higor Hungria</p>
 
         <mat-form-field class="full-width" appearance="outline">
-            <mat-label>E-mail</mat-label>
-            <input 
-            [(ngModel)]="credential.email" 
-            [formControl]="email" 
-            required name="email" 
-            matInput
-            placeholder="Ex. email@mail.com">
+            <mat-label>Email</mat-label>
+            <input [(ngModel)]="credential.email" [formControl]="email" required name="email" matInput placeholder="you@company.com">
             <mat-icon matSuffix>email</mat-icon>
         </mat-form-field>
 
         <mat-form-field class="full-width" appearance="outline">
             <mat-label>Password</mat-label>
-            <input 
-            [(ngModel)]="credential.password" 
-            [formControl]="password" 
-            required name="password" 
-            type="password"
-            matInput placeholder="Ex. 123">
-            <mat-icon matSuffix>password</mat-icon>
+            <input [(ngModel)]="credential.password" [formControl]="password" required name="password" type="password" matInput placeholder="Enter your password">
+            <mat-icon matSuffix>lock</mat-icon>
         </mat-form-field>
 
-        <button 
-        (click)="login()"
-        [disabled]="!fieldValidator()" 
-        class="full-width mat-elevation-z4" 
-        mat-stroked-button color="primary">Login</button>
+        <button [disabled]="!fieldValidator()" class="primary" mat-flat-button>Login</button>
+        <a class="forgot" routerLink="/forgot-password">Forgot password?</a>
     </form>
-
 </div>

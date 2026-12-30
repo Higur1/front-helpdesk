@@ -45,6 +45,11 @@ import { TicketListComponent } from './components/ticket/ticket-list/ticket-list
 import { TicketCreateComponent } from './components/ticket/ticket-create/ticket-create.component';
 import { TicketUpdateComponent } from './components/ticket/ticket-update/ticket-update.component';
 import { TicketReadComponent } from './components/ticket/ticket-read/ticket-read.component';
+import { ForgotPasswordComponent } from './components/account/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './components/account/reset-password/reset-password.component';
+import { AcceptInviteComponent } from './components/account/accept-invite/accept-invite.component';
+import { ConfirmEmailChangeComponent } from './components/account/confirm-email-change/confirm-email-change.component';
+import { NotFoundComponent } from './components/not-found/not-found.component';
 
 @NgModule({
   declarations: [
@@ -64,7 +69,12 @@ import { TicketReadComponent } from './components/ticket/ticket-read/ticket-read
     TicketListComponent,
     TicketCreateComponent,
     TicketUpdateComponent,
-    TicketReadComponent
+    TicketReadComponent,
+    ForgotPasswordComponent,
+    ResetPasswordComponent,
+    AcceptInviteComponent,
+    ConfirmEmailChangeComponent,
+    NotFoundComponent
   ],
   imports: [
     BrowserModule,

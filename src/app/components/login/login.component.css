@@ -1,45 +1,9 @@
-.container {
-   height: 100%;
-   background: linear-gradient(180deg, rgba(2,0,36,1) 0%, rgba(37,97,207,1) 0%, rgba(0,212,255,1) 100%);
-   display: flex;
-   align-items: center;
-   justify-content: center;
-}
-
-.form {
-   width: 30rem;
-   margin: auto;
-   background-color: rgb(235, 235, 235);
-   padding: 4rem 1rem;
-   border-radius: 1rem;
-}
-
-h1 {
-   width: 100%;
-   text-align: center;
-   
-}
-
-img {
-   height: 15rem;
-   width: 100%;
-   margin: 1.5rem auto 1.5rem auto;
-}
-
-.full-width {
-   width: 100%;
-}
-
-button {
-   margin-top: 1.5rem;
-}
-
-mat-icon {
-   opacity: .6;
-}
-
-::ng-deep .form .mat-input-element,
-::ng-deep .form .mat-form-field-label,
-::ng-deep .form mat-label {
-    color: #000 !important;
-}
+.container{min-height:100%;display:flex;align-items:center;justify-content:center;background:#f4f4f6;padding:1rem;box-sizing:border-box}
+.card{width:100%;max-width:26rem;background:#fff;border-radius:1rem;padding:2.5rem 2rem;box-shadow:0 8px 30px rgba(30,10,60,.10);box-sizing:border-box}
+.logo{width:3rem;height:3rem;border-radius:.7rem;background:#4c1d95;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 1rem}
+h1{text-align:center;margin:0;font-size:1.7rem;color:#1f2430}
+.subtitle{text-align:center;color:#6b7280;margin:.4rem 0 1.8rem}
+.full-width{width:100%}
+button.primary{width:100%;background:#6d28d9;color:#fff;padding:.35rem 0}
+button.primary:disabled{background:#c4b5fd;color:#fff}
+.forgot{display:block;text-align:center;margin-top:1.2rem;color:#6d28d9;text-decoration:none}
