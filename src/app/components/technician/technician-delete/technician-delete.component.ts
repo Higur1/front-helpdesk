@@ -51,7 +51,6 @@ export class TechnicianDeleteComponent implements OnInit {
       this.toast.success('Technician successfully deleted', 'Deleted');
       this.router.navigate(['technicians']);
     }, ex => {
-      console.log(ex)
       const message = ex.error?.message || 'Unexpected error deleting technician'
       this.toast.error(message, 'Error')
     });
