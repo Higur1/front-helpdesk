@@ -28,7 +28,7 @@ describe('TechnicianService', () => {
   it('lists technicians from the technicians endpoint', () => {
     service.findAll();
 
-    expect(http.get).toHaveBeenCalledWith('http://localhost:8080/technicians');
+    expect(http.get.mock.calls[0][0]).toBe('http://localhost:8080/technicians');
   });
 
   it('creates a technician posting the payload', () => {

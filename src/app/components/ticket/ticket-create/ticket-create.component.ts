@@ -17,7 +17,7 @@ import { TicketService } from 'src/app/services/ticket.service';
 export class TicketCreateComponent implements OnInit {
 
   customers: Customer[] = [];
-  technicians: Technician[] = [];
+  technicians: { id: number; name: string }[] = [];
   ticket: Ticket = {
     priority: '',
     status: '',
@@ -68,13 +68,13 @@ export class TicketCreateComponent implements OnInit {
   }
 
   findAllCustomers(): void {
-    this.customerService.findAll().subscribe(response => {
-      this.customers = response.sort((a, b) => a.name.localeCompare(b.name));
+    this.customerService.findAll(0, 100).subscribe(response => {
+      this.customers = response.content.sort((a, b) => a.name.localeCompare(b.name));
     });
   }
 
   findAllTechnician(): void {
-    this.technicianService.findAll().subscribe(response => {
+    this.technicianService.findSummary().subscribe(response => {
       this.technicians = response.sort((a, b) => a.name.localeCompare(b.name));
     });
   }

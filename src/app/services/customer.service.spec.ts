@@ -28,7 +28,7 @@ describe('CustomerService', () => {
   it('lists customers from the customers endpoint', () => {
     service.findAll();
 
-    expect(http.get).toHaveBeenCalledWith('http://localhost:8080/customers');
+    expect(http.get.mock.calls[0][0]).toBe('http://localhost:8080/customers');
   });
 
   it('creates a customer posting the payload', () => {

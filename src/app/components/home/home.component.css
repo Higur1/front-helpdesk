@@ -1,15 +1,7 @@
-.mat-card{
-    color:black;
-}
-.mat-card-subtitle{
-    color:black;
-}
-.card {
-    width: 90%;
-    margin: 1rem auto;
-    background-color: rgb(235, 235, 235);
-}
-
-img {
-    height: 20rem;
-}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1.5rem 0}
+.stat{background:#fff;border-radius:.9rem;box-shadow:0 4px 18px rgba(30,10,60,.07);padding:1.2rem;text-decoration:none;display:flex;flex-direction:column;gap:.4rem}
+.stat-label{color:#6b7280;font-size:.9rem}
+.stat-value{font-size:2rem;font-weight:600;color:#1f2430}
+.about{background:#fff;border-radius:.9rem;box-shadow:0 4px 18px rgba(30,10,60,.07);padding:1.5rem}
+.about h2{margin-top:0;font-size:1.15rem}
+.about a{color:#6d28d9}

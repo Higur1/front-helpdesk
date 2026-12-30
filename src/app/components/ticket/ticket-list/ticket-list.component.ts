@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatTableDataSource } from '@angular/material/table';
+import { Component, OnInit } from '@angular/core';
+import { PageEvent } from '@angular/material/paginator';
+import { ToastrService } from 'ngx-toastr';
 import { Ticket } from 'src/app/models/ticket';
 import { TicketService } from 'src/app/services/ticket.service';
 
@@ -10,54 +10,63 @@ import { TicketService } from 'src/app/services/ticket.service';
   styleUrls: ['./ticket-list.component.css']
 })
 export class TicketListComponent implements OnInit {
-  ELEMENT_DATA: Ticket[] = [];
-  FILTERED_DATA: Ticket[] = [];
+  items: Ticket[] = [];
+  total = 0;
+  page = 0;
+  size = 10;
+  search = '';
+  statusFilter = '';
+  displayedColumns: string[] = ['title', 'customerName', 'technicianName', 'priority', 'status', 'dueAt', 'actions'];
+  private searchTimer: any;
 
-  displayedColumns: string[] = [
-    'id',
-    'title',
-    'createdAt',
-    'closedAt',
-    'customerName',
-    'technicianName',
-    'priority',
-    'status',
-    'actions'
-  ];
-
-  dataSource = new MatTableDataSource<Ticket>(this.ELEMENT_DATA);
-
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-
-  constructor(private service: TicketService) { }
+  constructor(private service: TicketService, private toast: ToastrService) { }
 
   ngOnInit(): void {
-    this.findAll();
-
+    this.load();
   }
 
-  applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
-  }
-
-  findAll(): void {
-    this.service.findAll().subscribe(response => {
-      this.ELEMENT_DATA = response;
-      this.dataSource = new MatTableDataSource<Ticket>(response);
-      this.dataSource.paginator = this.paginator;
+  load(): void {
+    this.service.findAll(this.page, this.size, this.search).subscribe(response => {
+      const content = this.statusFilter
+        ? response.content.filter(ticket => ticket.status === this.statusFilter)
+        : response.content;
+      this.items = content;
+      this.total = response.totalElements;
+    }, () => {
+      this.toast.error('Could not load tickets. Try again.');
     });
   }
 
-  orderByStatus(status: any): void {
-    let list: Ticket[] = [];
-    this.ELEMENT_DATA.forEach(element => {
-      if (element.status == status) {
-        list.push(element);
-      }
-    });
-    this.FILTERED_DATA = list;
-    this.dataSource = new MatTableDataSource<Ticket>(list);
-    this.dataSource.paginator = this.paginator;
+  onSearch(event: Event): void {
+    const value = (event.target as HTMLInputElement).value.trim();
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => {
+      this.search = value;
+      this.page = 0;
+      this.load();
+    }, 350);
+  }
+
+  onPage(event: PageEvent): void {
+    this.page = event.pageIndex;
+    this.size = event.pageSize;
+    this.load();
+  }
+
+  filterByStatus(status: string): void {
+    this.statusFilter = this.statusFilter === status ? '' : status;
+    this.load();
+  }
+
+  priorityClass(priority: string): string {
+    return 'badge badge-' + (priority || '').toLowerCase();
+  }
+
+  statusClass(status: string): string {
+    return 'badge badge-' + (status || '').toLowerCase();
+  }
+
+  statusLabel(status: string): string {
+    return status === 'PROCEEDING' ? 'In Progress' : status.charAt(0) + status.slice(1).toLowerCase();
   }
 }
