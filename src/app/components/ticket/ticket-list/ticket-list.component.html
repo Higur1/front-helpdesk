@@ -1,80 +1,62 @@
-<div class="container">
-    <h1>Ticket List</h1>
-    <button routerLink="create" class="mat-elevation-z8" mat-flat-button color="primary">New Ticket</button>
-    
-    <mat-form-field appearance="standard">
-        <mat-label>Filter</mat-label>
-        <input matInput (keyup)="applyFilter($event)" placeholder="Ex." #input>
-    </mat-form-field>
-
-    <mat-radio-group color="primary">
-        <mat-radio-button (click)="orderByStatus('OPEN')" value="OPEN">OPEN</mat-radio-button>
-        <mat-radio-button (click)="orderByStatus('PROCEEDING')" value="PROCEEDING">PROCEEDING</mat-radio-button>
-        <mat-radio-button (click)="orderByStatus('CLOSED')" value="CLOSED">CLOSED</mat-radio-button>
-    </mat-radio-group>
-
-    <div class="mat-elevation-z8">
-        <table mat-table [dataSource]="dataSource">
-
-            <ng-container matColumnDef="id">
-                <th mat-header-cell *matHeaderCellDef> Id </th>
-                <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="title">
-                <th mat-header-cell *matHeaderCellDef> Title </th>
-                <td mat-cell *matCellDef="let element"> {{element.title}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="createdAt">
-                <th mat-header-cell *matHeaderCellDef> Created At </th>
-                <td mat-cell *matCellDef="let element"> {{element.createdAt}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="closedAt">
-                <th mat-header-cell *matHeaderCellDef> Closed At </th>
-                <td mat-cell *matCellDef="let element"> {{element.closedAt}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="customerName">
-                <th mat-header-cell *matHeaderCellDef> Customer Name </th>
-                <td mat-cell *matCellDef="let element"> {{element.customerName}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="technicianName">
-                <th mat-header-cell *matHeaderCellDef> Technician Name </th>
-                <td mat-cell *matCellDef="let element"> {{element.technicianName}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="priority">
-                <th mat-header-cell *matHeaderCellDef> Priority </th>
-                <td mat-cell *matCellDef="let element"> {{element.priority}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="status">
-                <th mat-header-cell *matHeaderCellDef> Status </th>
-                <td mat-cell *matCellDef="let element"> {{element.status}} </td>
-            </ng-container>
-
-            <ng-container matColumnDef="actions">
-                <th mat-header-cell *matHeaderCellDef> Actions </th>
-                <td mat-cell *matCellDef="let element">
-                    <a routerLink="update/{{ element.id }}">
-                        <i class="material-icons edit">edit</i>
-                    </a>
-                    <a routerLink="read/{{ element.id }}">
-                        <i class="material-icons edit">visibility</i>
-                    </a>
-                </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-
-        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
-            aria-label="Select page of periodic elements">
-        </mat-paginator>
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Tickets</h1>
+      <p class="page-subtitle">Manage and track support requests</p>
     </div>
+    <button routerLink="create" class="primary-action" mat-flat-button>+ New ticket</button>
+  </div>
 
+  <div class="toolbar">
+    <mat-form-field class="search" appearance="outline">
+      <mat-label>Search by title</mat-label>
+      <input matInput (keyup)="onSearch($event)" placeholder="Search tickets...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+    <mat-radio-group color="primary" [value]="statusFilter">
+      <mat-radio-button (click)="filterByStatus('OPEN')" value="OPEN">Open</mat-radio-button>
+      <mat-radio-button (click)="filterByStatus('PROCEEDING')" value="PROCEEDING">In Progress</mat-radio-button>
+      <mat-radio-button (click)="filterByStatus('CLOSED')" value="CLOSED">Closed</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div class="table-card">
+    <table mat-table [dataSource]="items">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef> Title </th>
+        <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+      </ng-container>
+      <ng-container matColumnDef="customerName">
+        <th mat-header-cell *matHeaderCellDef> Customer </th>
+        <td mat-cell *matCellDef="let element"> {{element.customerName}} </td>
+      </ng-container>
+      <ng-container matColumnDef="technicianName">
+        <th mat-header-cell *matHeaderCellDef> Technician </th>
+        <td mat-cell *matCellDef="let element"> {{element.technicianName}} </td>
+      </ng-container>
+      <ng-container matColumnDef="priority">
+        <th mat-header-cell *matHeaderCellDef> Priority </th>
+        <td mat-cell *matCellDef="let element"> <span [class]="priorityClass(element.priority)">{{element.priority}}</span> </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef> Status </th>
+        <td mat-cell *matCellDef="let element"> <span [class]="statusClass(element.status)">{{statusLabel(element.status)}}</span> </td>
+      </ng-container>
+      <ng-container matColumnDef="dueAt">
+        <th mat-header-cell *matHeaderCellDef> Due date </th>
+        <td mat-cell *matCellDef="let element" [class.overdue]="element.overdue"> {{element.dueAt | date:'MMM d, y'}} </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element" class="actions">
+          <a routerLink="read/{{ element.id }}"><i class="material-icons">visibility</i></a>
+          <a routerLink="update/{{ element.id }}"><i class="material-icons">edit</i></a>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <div class="empty" *ngIf="items.length === 0">No tickets found.</div>
+    <mat-paginator [length]="total" [pageSize]="size" [pageIndex]="page" [pageSizeOptions]="[5, 10, 20]" (page)="onPage($event)" showFirstLastButtons></mat-paginator>
+  </div>
 </div>

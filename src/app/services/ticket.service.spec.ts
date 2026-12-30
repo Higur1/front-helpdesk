@@ -30,7 +30,7 @@ describe('TicketService', () => {
   it('lists tickets from the tickets endpoint', () => {
     service.findAll();
 
-    expect(http.get).toHaveBeenCalledWith('http://localhost:8080/tickets');
+    expect(http.get.mock.calls[0][0]).toBe('http://localhost:8080/tickets');
   });
 
   it('finds a ticket by id', () => {

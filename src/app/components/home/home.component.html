@@ -1,16 +1,34 @@
-<mat-card class="card mat-elevation-z8">
-    <mat-card-header>
-        <mat-card-title>Help Desk</mat-card-title>
-        <mat-card-subtitle>Higor Hungria</mat-card-subtitle>
-    </mat-card-header>
-    <img mat-card-image src="assets/img/home-image.svg" alt="Help Desk - Higor Hungria">
-    <mat-card-content>
-        <p>
-            Hello! Welcome to the Help Desk system developed by me in the Full Stack Developer course.<br />
-            This is a system for managing tickets, simulating a simple Help Desk developed with Angular 12 and Spring Boot 2.<br />
-            The main goal of the project is to cover concepts of SPA applications, Authentication and Authorization with JWT Tokens, and other things.
-            <br /><br /> Feel free to test the system and leave your suggestions.
-            <br /> At.te: Higor Hungria
-        </p>
-    </mat-card-content>
-</mat-card>
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Home</h1>
+      <p class="page-subtitle" *ngIf="name">Welcome back, {{name}}.</p>
+    </div>
+    <button routerLink="/tickets/create" class="primary-action" mat-flat-button>+ New ticket</button>
+  </div>
+
+  <div class="stats" *ngIf="loaded">
+    <a class="stat" routerLink="/tickets">
+      <span class="stat-label">Open tickets</span>
+      <span class="stat-value">{{open}}</span>
+    </a>
+    <a class="stat" routerLink="/tickets">
+      <span class="stat-label">In progress</span>
+      <span class="stat-value">{{proceeding}}</span>
+    </a>
+    <a class="stat" routerLink="/tickets">
+      <span class="stat-label">Closed</span>
+      <span class="stat-value">{{closed}}</span>
+    </a>
+    <a class="stat" routerLink="/tickets">
+      <span class="stat-label">Overdue</span>
+      <span class="stat-value overdue">{{overdue}}</span>
+    </a>
+  </div>
+
+  <div class="about">
+    <h2>About this system</h2>
+    <p>Help desk for managing support tickets, built with Angular and Spring Boot. Customers open tickets by invite, technicians work them with comments and SLA due dates, and admins manage accounts and roles.</p>
+    <p>Built by Higor Hungria. Source code on <a href="https://github.com/Higur1/front-helpdesk" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</div>

@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_CONFIG } from '../config/api.config';
 import { Ticket } from '../models/ticket';
+import { Page } from '../models/page';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,10 @@ export class TicketService {
     return this.http.get<Ticket>(`${API_CONFIG.baseUrl}/tickets/${id}`);
   }
 
-  findAll(): Observable<Ticket[]> {
-    return this.http.get<Ticket[]>(`${API_CONFIG.baseUrl}/tickets`);
+  findAll(page = 0, size = 20, search = ''): Observable<Page<Ticket>> {
+    let params = new HttpParams().set('page', String(page)).set('size', String(size));
+    if (search) { params = params.set('search', search); }
+    return this.http.get<Page<Ticket>>(`${API_CONFIG.baseUrl}/tickets`, { params });
   }
 
   create(ticket: Ticket): Observable<Ticket> {
