@@ -23,9 +23,9 @@ describe('AuthGuard', () => {
   it('blocks access and redirects to login when the user is not authenticated', () => {
     authService.isAuthenticated.mockReturnValue(false);
 
-    const result = guard.canActivate(null as any, null as any);
+    const result = guard.canActivate(null as any, { url: '/tickets' } as any);
 
     expect(result).toBe(false);
-    expect(router.navigate).toHaveBeenCalledWith(['login']);
+    expect(router.navigate).toHaveBeenCalledWith(['login'], { queryParams: { returnUrl: '/tickets' } });
   });
 });

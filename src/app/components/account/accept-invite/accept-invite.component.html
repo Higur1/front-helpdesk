@@ -1,0 +1,37 @@
+<div class="container">
+  <form class="card" (ngSubmit)="submit()">
+    <div class="logo">H.H</div>
+    <h1>Accept invite</h1>
+    <p class="subtitle" *ngIf="token">Complete your registration to start opening tickets.</p>
+    <p class="subtitle" *ngIf="!token">This link is missing its token. Ask an admin for a new invite.</p>
+    <ng-container *ngIf="token">
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Full name</mat-label>
+        <input matInput [formControl]="name">
+      </mat-form-field>
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>CPF</mat-label>
+        <input matInput [formControl]="cpf" mask="000.000.000-00">
+      </mat-form-field>
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Department</mat-label>
+        <input matInput [formControl]="department">
+      </mat-form-field>
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput [formControl]="phone">
+      </mat-form-field>
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Workplace</mat-label>
+        <input matInput [formControl]="workplace">
+      </mat-form-field>
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" [formControl]="password">
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+      <button class="primary" mat-flat-button [disabled]="!valid">Create account</button>
+    </ng-container>
+    <a class="back" routerLink="/login">Back to login</a>
+  </form>
+</div>

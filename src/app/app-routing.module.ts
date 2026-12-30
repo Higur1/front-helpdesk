@@ -16,13 +16,31 @@ import { TicketListComponent } from './components/ticket/ticket-list/ticket-list
 import { TicketCreateComponent } from './components/ticket/ticket-create/ticket-create.component';
 import { TicketUpdateComponent } from './components/ticket/ticket-update/ticket-update.component';
 import { TicketReadComponent } from './components/ticket/ticket-read/ticket-read.component';
+import { ForgotPasswordComponent } from './components/account/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './components/account/reset-password/reset-password.component';
+import { AcceptInviteComponent } from './components/account/accept-invite/accept-invite.component';
+import { ConfirmEmailChangeComponent } from './components/account/confirm-email-change/confirm-email-change.component';
+import { NotFoundComponent } from './components/not-found/not-found.component';
 
 const routes: Routes = [
   {
     path: 'login', component: LoginComponent
   },
   {
+    path: 'forgot-password', component: ForgotPasswordComponent
+  },
+  {
+    path: 'reset-password', component: ResetPasswordComponent
+  },
+  {
+    path: 'accept-invite', component: AcceptInviteComponent
+  },
+  {
+    path: 'confirm-email-change', component: ConfirmEmailChangeComponent
+  },
+  {
     path: '', component: NavComponent, canActivate: [AuthGuard], children: [
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: HomeComponent },
 
       { path: 'technicians', component: TechnicianListComponent },
@@ -40,6 +58,9 @@ const routes: Routes = [
       { path: 'tickets/update/:id', component: TicketUpdateComponent },
       { path: 'tickets/read/:id', component: TicketReadComponent }
     ]
+  },
+  {
+    path: '**', component: NotFoundComponent
   }
 ];
 

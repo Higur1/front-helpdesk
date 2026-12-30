@@ -4,24 +4,36 @@ import {
   HttpHandler,
   HttpEvent,
   HttpInterceptor,
+  HttpErrorResponse,
   HTTP_INTERCEPTORS
 } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
-  constructor() { }
+  constructor(private router?: Router) { }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    let token = localStorage.getItem('token');
+    const token = localStorage.getItem('token');
+    const outgoing = token
+      ? request.clone({headers: request.headers.set('Authorization', `Bearer ${token}`)})
+      : request;
 
-    if (token) {
-      const copyReq = request.clone({headers: request.headers.set('Authorization', `Bearer ${token}`)});
-      return next.handle(copyReq);
-    } else {
-      return next.handle(request);
-    }
+    return next.handle(outgoing).pipe(
+      catchError((error: HttpErrorResponse) => {
+        const publicAuth = request.url.includes('/login') || request.url.includes('/auth/');
+        if (error.status === 401 && !publicAuth) {
+          localStorage.removeItem('token');
+          if (this.router) {
+            this.router.navigate(['login'], { queryParams: { returnUrl: this.router.url } });
+          }
+        }
+        return throwError(error);
+      })
+    );
   }
 }
 
